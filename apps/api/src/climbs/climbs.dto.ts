@@ -4,12 +4,7 @@ import { IsIn, IsOptional, IsString, IsUUID, MaxLength, MinLength } from 'class-
 import { PageQuery } from '../common/pagination.js';
 import { GradeViewDto } from '../common/shared.dto.js';
 import { LOCATION_KINDS, type LocationKind } from '../database/entities.js';
-import {
-  CLIMB_STATUSES,
-  TICK_STYLES,
-  type ClimbStatus,
-  type TickStyle,
-} from '../domain/ascent.js';
+import { CLIMB_STATUSES, TICK_STYLES, type ClimbStatus, type TickStyle } from '../domain/ascent.js';
 import { DISCIPLINES, GRADE_SCALES, type Discipline, type GradeScale } from '../domain/grades.js';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);

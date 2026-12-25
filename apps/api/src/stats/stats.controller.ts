@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Query, Inject } from '@nestjs/common';
 import { ApiCookieAuth, ApiTags, ApiUnprocessableEntityResponse } from '@nestjs/swagger';
 import { CurrentUser } from '../common/decorators.js';
 import { ErrorDto } from '../common/shared.dto.js';
@@ -10,7 +10,7 @@ import { StatsService } from './stats.service.js';
 @ApiCookieAuth()
 @Controller('stats')
 export class StatsController {
-  constructor(private readonly stats: StatsService) {}
+  constructor(@Inject(StatsService) private readonly stats: StatsService) {}
 
   /** Dashboard data: streak, weekly volume, best sends, projects and recent sessions. */
   @Get('overview')

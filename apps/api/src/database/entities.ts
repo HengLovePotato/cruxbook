@@ -131,9 +131,15 @@ export class Location {
   'climbs_sent_has_style',
   `("status" = 'SENT') = ("send_style" IS NOT NULL AND "sent_on" IS NOT NULL)`,
 )
-@Check('climbs_send_style', `"send_style" IS NULL OR "send_style" IN ('ONSIGHT', 'FLASH', 'REDPOINT')`)
+@Check(
+  'climbs_send_style',
+  `"send_style" IS NULL OR "send_style" IN ('ONSIGHT', 'FLASH', 'REDPOINT')`,
+)
 @Check('climbs_retired_has_date', `("status" = 'RETIRED') = ("retired_at" IS NOT NULL)`)
-@Check('climbs_counters', `"total_tries" >= 0 AND "tries_to_send" >= 0 AND "sessions_to_send" >= 0 AND "repeats" >= 0`)
+@Check(
+  'climbs_counters',
+  `"total_tries" >= 0 AND "tries_to_send" >= 0 AND "sessions_to_send" >= 0 AND "repeats" >= 0`,
+)
 @Check('climbs_name_not_blank', `length(trim("name")) > 0`)
 export class Climb {
   @PrimaryGeneratedColumn('uuid')
@@ -210,7 +216,10 @@ export class Climb {
 @Entity('climbing_sessions')
 @Index('climbing_sessions_user_date_idx', ['userId', 'date'])
 @Index('climbing_sessions_location_idx', ['locationId'])
-@Check('climbing_sessions_duration', `"duration_minutes" IS NULL OR "duration_minutes" BETWEEN 1 AND 720`)
+@Check(
+  'climbing_sessions_duration',
+  `"duration_minutes" IS NULL OR "duration_minutes" BETWEEN 1 AND 720`,
+)
 @Check('climbing_sessions_energy', `"energy" IS NULL OR "energy" BETWEEN 1 AND 5`)
 export class ClimbingSession {
   @PrimaryGeneratedColumn('uuid')

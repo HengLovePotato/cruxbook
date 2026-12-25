@@ -27,7 +27,9 @@ export function gradeView(
     scale: climb.gradeScale,
     index: climb.gradeIndex,
     display:
-      displayScale === climb.gradeScale ? climb.gradeLabel : gradeLabel(displayScale, climb.gradeIndex),
+      displayScale === climb.gradeScale
+        ? climb.gradeLabel
+        : gradeLabel(displayScale, climb.gradeIndex),
     displayScale,
   };
 }

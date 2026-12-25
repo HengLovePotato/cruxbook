@@ -29,20 +29,18 @@ export class LocationsService {
         ORDER BY l.archived, last_session_on DESC NULLS LAST, lower(l.name)`,
       [user.id, includeArchived, onlyId ?? null],
     );
-    return rows.map(
-      (r: Record<string, unknown>): LocationDto => ({
-        id: r.id as string,
-        name: r.name as string,
-        kind: r.kind as Location['kind'],
-        area: r.area as string | null,
-        notes: r.notes as string | null,
-        archived: r.archived as boolean,
-        climbCount: r.climb_count as number,
-        sessionCount: r.session_count as number,
-        lastSessionOn: (r.last_session_on as string | null) ?? null,
-        createdAt: r.created_at as Date,
-      }),
-    );
+    return rows.map((r: Record<string, unknown>): LocationDto => ({
+      id: r.id as string,
+      name: r.name as string,
+      kind: r.kind as Location['kind'],
+      area: r.area as string | null,
+      notes: r.notes as string | null,
+      archived: r.archived as boolean,
+      climbCount: r.climb_count as number,
+      sessionCount: r.session_count as number,
+      lastSessionOn: (r.last_session_on as string | null) ?? null,
+      createdAt: r.created_at as Date,
+    }));
   }
 
   /** Loads a location owned by the user, or 404 (never reveals other users' rows). */

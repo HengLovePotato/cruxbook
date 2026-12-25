@@ -33,7 +33,7 @@ import { SESSION_COOKIE } from './tokens.js';
 @Controller('auth')
 export class AuthController {
   constructor(
-    private readonly auth: AuthService,
+    @Inject(AuthService) private readonly auth: AuthService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 

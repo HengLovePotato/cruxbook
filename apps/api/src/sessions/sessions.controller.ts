@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Inject,
 } from '@nestjs/common';
 import {
   ApiConflictResponse,
@@ -37,7 +38,7 @@ import { SessionsService } from './sessions.service.js';
 @ApiCookieAuth()
 @Controller('sessions')
 export class SessionsController {
-  constructor(private readonly sessions: SessionsService) {}
+  constructor(@Inject(SessionsService) private readonly sessions: SessionsService) {}
 
   /** Your sessions, newest first, with per-session totals. */
   @Get()
@@ -46,7 +47,10 @@ export class SessionsController {
   }
 
   @Post()
-  @ApiUnprocessableEntityResponse({ type: ErrorDto, description: 'Future date or archived location' })
+  @ApiUnprocessableEntityResponse({
+    type: ErrorDto,
+    description: 'Future date or archived location',
+  })
   create(@CurrentUser() user: User, @Body() dto: CreateSessionDto): Promise<SessionDetailDto> {
     return this.sessions.create(user, dto);
   }
@@ -97,7 +101,7 @@ export class SessionsController {
 @ApiCookieAuth()
 @Controller('ticks')
 export class TicksController {
-  constructor(private readonly sessions: SessionsService) {}
+  constructor(@Inject(SessionsService) private readonly sessions: SessionsService) {}
 
   /** Edits a tick; the climb's history is replayed so later styles stay correct. */
   @Patch(':id')

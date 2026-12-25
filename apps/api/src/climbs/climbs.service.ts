@@ -2,6 +2,7 @@ import {
   ConflictException,
   Injectable,
   UnprocessableEntityException,
+  Inject,
 } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, type EntityManager } from 'typeorm';
@@ -53,7 +54,7 @@ const LAST_TICKED = `(SELECT max(s.date) FROM ticks t JOIN climbing_sessions s O
 export class ClimbsService {
   constructor(
     @InjectDataSource() private readonly db: DataSource,
-    private readonly ascent: AscentService,
+    @Inject(AscentService) private readonly ascent: AscentService,
   ) {}
 
   toDto(climb: Climb, user: User, lastTickedOn: string | null): ClimbDto {
@@ -199,7 +200,8 @@ export class ClimbsService {
         throw new ConflictException('Discipline cannot change once the climb has ticks.');
       }
       if (dto.locationId && dto.locationId !== climb.locationId) {
-        if (hasTicks) throw new ConflictException('Location cannot change once the climb has ticks.');
+        if (hasTicks)
+          throw new ConflictException('Location cannot change once the climb has ticks.');
         await this.ownedLocation(m, user, dto.locationId);
         climb.locationId = dto.locationId;
       }
@@ -209,7 +211,9 @@ export class ClimbsService {
       if (dto.grade !== undefined && dto.gradeScale !== undefined) {
         Object.assign(climb, parseGrade(discipline, dto.gradeScale, dto.grade));
       } else if (discipline !== climb.discipline) {
-        throw new UnprocessableEntityException('Changing discipline needs a new grade and gradeScale.');
+        throw new UnprocessableEntityException(
+          'Changing discipline needs a new grade and gradeScale.',
+        );
       }
       climb.discipline = discipline;
       if (dto.name !== undefined) climb.name = dto.name;

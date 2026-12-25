@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Inject,
 } from '@nestjs/common';
 import {
   ApiConflictResponse,
@@ -34,7 +35,7 @@ import { ClimbsService } from './climbs.service.js';
 @ApiCookieAuth()
 @Controller('climbs')
 export class ClimbsController {
-  constructor(private readonly climbs: ClimbsService) {}
+  constructor(@Inject(ClimbsService) private readonly climbs: ClimbsService) {}
 
   /** Your boulders and routes, filterable by discipline, status, location and text. */
   @Get()
@@ -73,7 +74,7 @@ export class ClimbsController {
   @ApiConflictResponse({ type: ErrorDto, description: 'Already sent or retired' })
   retire(
     @CurrentUser() user: User,
-    @Param("id", ParseUUIDPipe) id: string,
+    @Param('id', ParseUUIDPipe) id: string,
   ): Promise<ClimbDetailDto> {
     return this.climbs.retire(user, id);
   }
@@ -84,7 +85,7 @@ export class ClimbsController {
   @ApiConflictResponse({ type: ErrorDto, description: 'Not retired' })
   reopen(
     @CurrentUser() user: User,
-    @Param("id", ParseUUIDPipe) id: string,
+    @Param('id', ParseUUIDPipe) id: string,
   ): Promise<ClimbDetailDto> {
     return this.climbs.reopen(user, id);
   }

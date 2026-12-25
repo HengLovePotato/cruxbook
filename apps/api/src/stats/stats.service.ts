@@ -1,4 +1,4 @@
-import { Injectable, UnprocessableEntityException } from '@nestjs/common';
+import { Injectable, UnprocessableEntityException, Inject } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
 import { ClimbsService } from '../climbs/climbs.service.js';
@@ -26,8 +26,8 @@ const WEEKS = 12;
 export class StatsService {
   constructor(
     @InjectDataSource() private readonly db: DataSource,
-    private readonly climbs: ClimbsService,
-    private readonly sessions: SessionsService,
+    @Inject(ClimbsService) private readonly climbs: ClimbsService,
+    @Inject(SessionsService) private readonly sessions: SessionsService,
   ) {}
 
   private async best(
@@ -130,7 +130,9 @@ export class StatsService {
   async pyramid(user: User, q: PyramidQueryDto): Promise<PyramidDto> {
     const scale: GradeScale = q.scale ?? preferredScale(user, q.discipline);
     if (disciplineOfScale(scale) !== q.discipline) {
-      throw new UnprocessableEntityException(`${scale} is not a ${q.discipline.toLowerCase()} scale.`);
+      throw new UnprocessableEntityException(
+        `${scale} is not a ${q.discipline.toLowerCase()} scale.`,
+      );
     }
     let targetRank: number | undefined;
     if (q.target) {

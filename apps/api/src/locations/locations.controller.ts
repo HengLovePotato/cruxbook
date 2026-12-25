@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  Inject,
 } from '@nestjs/common';
 import {
   ApiConflictResponse,
@@ -32,7 +33,7 @@ import { LocationsService } from './locations.service.js';
 @ApiCookieAuth()
 @Controller('locations')
 export class LocationsController {
-  constructor(private readonly locations: LocationsService) {}
+  constructor(@Inject(LocationsService) private readonly locations: LocationsService) {}
 
   /** Your gyms and crags, most recently climbed first. */
   @Get()

@@ -2,6 +2,7 @@ import {
   ConflictException,
   Injectable,
   UnprocessableEntityException,
+  Inject,
 } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, type EntityManager } from 'typeorm';
@@ -57,8 +58,8 @@ type HardestRow = {
 export class SessionsService {
   constructor(
     @InjectDataSource() private readonly db: DataSource,
-    private readonly ascent: AscentService,
-    private readonly climbs: ClimbsService,
+    @Inject(AscentService) private readonly ascent: AscentService,
+    @Inject(ClimbsService) private readonly climbs: ClimbsService,
   ) {}
 
   private rowToDto(r: Record<string, unknown>, user: User): SessionDto {
@@ -136,7 +137,10 @@ export class SessionsService {
     return { ...this.rowToDto(row, user), ticks };
   }
 
-  private async ticksOf(user: User, by: { sessionId?: string; tickId?: string }): Promise<TickDto[]> {
+  private async ticksOf(
+    user: User,
+    by: { sessionId?: string; tickId?: string },
+  ): Promise<TickDto[]> {
     const qb = this.db
       .getRepository(Tick)
       .createQueryBuilder('t')
