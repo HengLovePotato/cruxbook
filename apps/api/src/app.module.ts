@@ -11,6 +11,7 @@ import { GradesController } from './grades/grades.controller.js';
 import { HealthController } from './health/health.controller.js';
 import { LocationsModule } from './locations/locations.module.js';
 import { SessionsModule } from './sessions/sessions.module.js';
+import { StatsModule } from './stats/stats.module.js';
 
 @Module({})
 export class AppModule {
@@ -26,6 +27,7 @@ export class AppModule {
         LocationsModule,
         ClimbsModule,
         SessionsModule,
+        StatsModule,
       ],
       controllers: [HealthController, GradesController],
     };
