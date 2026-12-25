@@ -10,7 +10,9 @@ export function formatDate(iso: string, opts: { weekday?: boolean; today?: strin
     day: 'numeric',
     month: 'short',
     year: sameYear ? undefined : 'numeric',
-  }).format(d);
+  })
+    .format(d)
+    .replace(',', '');
 }
 
 /** Relative day label against "today" (both YYYY-MM-DD). */
