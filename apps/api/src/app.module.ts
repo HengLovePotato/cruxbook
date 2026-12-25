@@ -10,6 +10,7 @@ import { dataSourceOptions } from './database/data-source.js';
 import { GradesController } from './grades/grades.controller.js';
 import { HealthController } from './health/health.controller.js';
 import { LocationsModule } from './locations/locations.module.js';
+import { SessionsModule } from './sessions/sessions.module.js';
 
 @Module({})
 export class AppModule {
@@ -24,6 +25,7 @@ export class AppModule {
         AuthModule,
         LocationsModule,
         ClimbsModule,
+        SessionsModule,
       ],
       controllers: [HealthController, GradesController],
     };
