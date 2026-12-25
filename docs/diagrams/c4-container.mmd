@@ -1,0 +1,18 @@
+flowchart TB
+  climber["<b>Climber</b><br/>[Person]"]
+
+  subgraph cruxbook["Cruxbook [Software system]"]
+    direction TB
+    web["<b>Web app</b><br/>[Container: React 19, Vite, TanStack Query]<br/>Single-page app served by nginx;<br/>nginx also proxies /api"]
+    api["<b>API</b><br/>[Container: NestJS 12, TypeORM 1]<br/>REST /api: auth, locations, climbs,<br/>sessions, ticks, stats; OpenAPI at /api/docs"]
+    db[("<b>Database</b><br/>[Container: PostgreSQL 16]<br/>Users, sessions, logbook,<br/>CHECK constraints")]
+  end
+
+  climber -- "HTTPS" --> web
+  web -- "JSON over HTTP, same origin<br/>(httpOnly SameSite=Lax cookie)" --> api
+  api -- "SQL via node-postgres<br/>(transactions, row locks)" --> db
+
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef container fill:#438dd5,stroke:#2e6295,color:#fff
+  class climber person
+  class web,api,db container

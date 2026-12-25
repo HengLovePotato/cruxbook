@@ -1,0 +1,14 @@
+flowchart TB
+  climber["<b>Climber</b><br/>[Person]<br/>Boulders and sport-climbs at gyms and crags;<br/>wants to know how each climb went and what to try next"]
+  cruxbook["<b>Cruxbook</b><br/>[Software system]<br/>Climbing logbook: sessions, ticks in any grade scale,<br/>replayed ascent styles, projects, grade pyramid, streaks"]
+  browser["<b>Web browser</b><br/>[External system]<br/>Desktop or phone"]
+
+  climber -- "Uses" --> browser
+  browser -- "HTTPS: pages and JSON API<br/>(session cookie)" --> cruxbook
+
+  classDef person fill:#08427b,stroke:#052e56,color:#fff
+  classDef system fill:#1168bd,stroke:#0b4884,color:#fff
+  classDef external fill:#999,stroke:#6b6b6b,color:#fff
+  class climber person
+  class cruxbook system
+  class browser external

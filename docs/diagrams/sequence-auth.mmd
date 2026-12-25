@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  actor C as Climber
+  participant W as Web app
+  participant A as API (AuthController)
+  participant G as AuthGuard
+  participant D as PostgreSQL
+
+  W->>A: GET /api/auth/session
+  A-->>W: 200 { user: null }
+  C->>W: email + password
+  W->>A: POST /api/auth/login (JSON)
+  Note over A: rate limit per IP (ThrottlerGuard)
+  A->>D: SELECT user by lowercase email
+  A->>A: argon2id verify (dummy hash if unknown email)
+  alt wrong email or password
+    A-->>W: 401 Email or password is incorrect
+  else ok
+    A->>D: DELETE expired sessions of user
+    A->>D: INSERT auth_sessions (sha256(token), expires_at)
+    A-->>W: 200 user + Set-Cookie cruxbook_session=token<br/>HttpOnly, SameSite=Lax, Path=/api
+  end
+  W->>G: GET /api/stats/overview (cookie)
+  G->>D: SELECT session by sha256(token) JOIN user
+  alt missing / expired
+    G-->>W: 401 Sign in to continue
+  else valid
+    G->>A: request.user = user
+    A-->>W: 200 overview
+  end
+  C->>W: Sign out
+  W->>A: POST /api/auth/logout
+  A->>D: DELETE auth_sessions row
+  A-->>W: 204 + cleared cookie

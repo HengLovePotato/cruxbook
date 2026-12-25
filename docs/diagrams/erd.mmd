@@ -1,0 +1,68 @@
+erDiagram
+  users ||--o{ auth_sessions : "signs in with"
+  users ||--o{ locations : owns
+  users ||--o{ climbs : owns
+  users ||--o{ climbing_sessions : logs
+  users ||--o{ ticks : owns
+  locations ||--o{ climbs : "is home to"
+  locations ||--o{ climbing_sessions : hosts
+  climbing_sessions ||--o{ ticks : contains
+  climbs ||--o{ ticks : "is ticked in"
+
+  users {
+    uuid id PK
+    varchar email UK "lowercase"
+    text password_hash "argon2id"
+    varchar display_name
+    varchar boulder_scale "V | FONT"
+    varchar route_scale "YDS | FRENCH"
+    varchar timezone "IANA"
+  }
+  auth_sessions {
+    uuid id PK
+    uuid user_id FK
+    char token_hash UK "sha-256"
+    timestamptz expires_at
+  }
+  locations {
+    uuid id PK
+    uuid user_id FK
+    varchar name "unique per user"
+    varchar kind "GYM | CRAG"
+    varchar area
+    boolean archived
+  }
+  climbs {
+    uuid id PK
+    uuid user_id FK
+    uuid location_id FK
+    varchar name
+    varchar discipline "BOULDER | ROUTE"
+    varchar grade_scale
+    varchar grade_label
+    smallint grade_index
+    varchar status "NEW | PROJECT | SENT | RETIRED"
+    varchar send_style "derived"
+    date sent_on "derived"
+    int tries_to_send "derived"
+    int total_tries "derived"
+    timestamptz retired_at
+  }
+  climbing_sessions {
+    uuid id PK
+    uuid user_id FK
+    uuid location_id FK
+    date date
+    smallint duration_minutes
+    smallint energy "1-5"
+  }
+  ticks {
+    uuid id PK
+    uuid user_id FK
+    uuid session_id FK
+    uuid climb_id FK
+    smallint tries "1-200"
+    boolean sent
+    boolean had_beta
+    varchar style "derived"
+  }

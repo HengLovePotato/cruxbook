@@ -1,0 +1,20 @@
+stateDiagram-v2
+  direction LR
+  [*] --> NEW: climb created
+  NEW --> PROJECT: tick, not sent
+  NEW --> SENT: tick, sent (onsight / flash / redpoint)
+  PROJECT --> SENT: tick, sent (redpoint)
+  PROJECT --> PROJECT: more failed ticks
+  SENT --> SENT: more sends (repeat)
+  SENT --> PROJECT: only send edited or deleted
+  PROJECT --> NEW: all ticks deleted
+  NEW --> RETIRED: retire
+  PROJECT --> RETIRED: retire
+  RETIRED --> NEW: reopen (no ticks)
+  RETIRED --> PROJECT: reopen (has ticks)
+  RETIRED --> SENT: existing tick edited to sent
+  note right of RETIRED
+    New ticks are refused (409)
+    until the climb is reopened.
+    A sent climb cannot be retired.
+  end note

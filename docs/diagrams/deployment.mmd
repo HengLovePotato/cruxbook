@@ -1,0 +1,22 @@
+flowchart TB
+  subgraph device["Climber's device"]
+    browser["Web browser"]
+  end
+  subgraph host["Docker host (docker compose)"]
+    direction TB
+    subgraph webc["web · nginx:1.29-alpine · :8080→80"]
+      nginx["nginx<br/>static SPA (dist/)<br/>proxy /api/ → api:3000"]
+    end
+    subgraph apic["api · node:22-alpine · :3000"]
+      entry["docker-entrypoint.sh<br/>1. migrate 2. seed (SEED_DEMO) 3. node dist/main.js"]
+    end
+    subgraph dbc["db · postgres:16-alpine · :5432"]
+      pg[("PostgreSQL<br/>volume db-data")]
+    end
+  end
+  ci["GitHub Actions CI<br/>lint · typecheck · tests · e2e · image builds"]
+
+  browser -- "HTTP :8080" --> nginx
+  nginx -- "HTTP :3000 (compose network)" --> entry
+  entry -- "TCP :5432" --> pg
+  ci -. "builds the same Dockerfiles" .-> host

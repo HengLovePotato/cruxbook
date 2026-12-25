@@ -1,0 +1,33 @@
+flowchart TB
+  web["Web app<br/>[Container]"]
+
+  subgraph api["API [Container: NestJS]"]
+    direction TB
+    guard["<b>AuthGuard</b><br/>global; resolves cookie → user"]
+    authc["<b>AuthController</b><br/>register, login, logout,<br/>session, me"]
+    locc["<b>LocationsController</b>"]
+    climbc["<b>ClimbsController</b><br/>CRUD, retire, reopen"]
+    sessc["<b>Sessions + Ticks controllers</b>"]
+    statc["<b>StatsController</b><br/>overview, pyramid"]
+    clsvc["<b>ClimbsService</b><br/>grade parsing, transitions"]
+    sesvc["<b>SessionsService</b><br/>tick rules, inline climbs"]
+    ascent["<b>AscentService</b><br/>lock climbs, replay, store<br/>styles + summary"]
+    stsvc["<b>StatsService</b>"]
+    domain["<b>Domain (pure TS)</b><br/>grades · ascent · pyramid · streak"]
+  end
+  db[("PostgreSQL")]
+
+  web --> guard
+  guard --> authc & locc & climbc & sessc & statc
+  climbc --> clsvc
+  sessc --> sesvc
+  statc --> stsvc
+  sesvc --> clsvc
+  sesvc --> ascent
+  clsvc --> ascent
+  stsvc --> clsvc & sesvc
+  clsvc & ascent & stsvc --> domain
+  authc & locc & clsvc & sesvc & ascent & stsvc --> db
+
+  classDef comp fill:#85bbf0,stroke:#5d82a8,color:#000
+  class guard,authc,locc,climbc,sessc,statc,clsvc,sesvc,ascent,stsvc,domain comp

@@ -1,0 +1,36 @@
+flowchart LR
+  climber["👤 Climber"]
+
+  p1(("1.0<br/>Authenticate"))
+  p2(("2.0<br/>Manage places<br/>and climbs"))
+  p3(("3.0<br/>Log sessions<br/>and ticks"))
+  p4(("4.0<br/>Replay ascent<br/>styles"))
+  p5(("5.0<br/>Compute stats"))
+
+  d1[("D1 users +<br/>auth_sessions")]
+  d2[("D2 locations")]
+  d3[("D3 climbs")]
+  d4[("D4 climbing_sessions")]
+  d5[("D5 ticks")]
+
+  climber -- "email, password" --> p1
+  p1 -- "session cookie" --> climber
+  p1 <--> d1
+
+  climber -- "place / climb details, grade" --> p2
+  p2 --> d2
+  p2 --> d3
+
+  climber -- "session, tries, sent, beta" --> p3
+  p3 --> d4
+  p3 --> d5
+  p3 -- "climb ids changed" --> p4
+  d5 -- "all ticks of a climb" --> p4
+  d4 -- "session dates" --> p4
+  p4 -- "tick styles" --> d5
+  p4 -- "status, send style, counters" --> d3
+
+  d3 --> p5
+  d4 --> p5
+  d5 --> p5
+  p5 -- "streak, weekly volume,<br/>best sends, pyramid" --> climber

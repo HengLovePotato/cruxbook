@@ -1,0 +1,9 @@
+flowchart LR
+  climber["👤 Climber<br/>(external entity)"]
+  system(("0<br/>Cruxbook"))
+  db[("D · PostgreSQL<br/>logbook data")]
+
+  climber -- "credentials, places, climbs,<br/>sessions, ticks, preferences" --> system
+  system -- "session cookie, logbook views,<br/>derived styles, streaks, pyramid" --> climber
+  system -- "writes rows" --> db
+  db -- "reads rows" --> system

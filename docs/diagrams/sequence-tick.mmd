@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  actor C as Climber
+  participant W as Web app
+  participant S as SessionsService
+  participant AS as AscentService
+  participant R as replayClimb()<br/>(domain)
+  participant D as PostgreSQL
+
+  C->>W: Tick "Orange Overhang": 1 try, sent
+  W->>S: POST /api/sessions/:id/ticks
+  S->>D: BEGIN
+  S->>D: SELECT session (owned by user)
+  opt newClimb in body
+    S->>D: INSERT climb at the session's location
+  end
+  S->>AS: lockClimbs([climbId])
+  AS->>D: SELECT … FROM climbs WHERE id = $1 FOR UPDATE
+  S->>S: same location? climb not RETIRED?<br/>not already ticked here?
+  alt rule broken
+    S-->>W: 409 / 422 with reason (ROLLBACK)
+  else ok
+    S->>D: INSERT tick (provisional style)
+    S->>AS: recompute([climbId])
+    AS->>D: SELECT all ticks of climb JOIN session dates
+    AS->>R: ticks in any order
+    R-->>AS: style per tick + summary<br/>(status, send style, sent on, tries, repeats)
+    AS->>D: UPDATE changed tick styles
+    AS->>D: UPDATE climb summary + status
+    S->>D: COMMIT
+    S-->>W: 201 tick with derived style
+    W->>W: invalidate climbs, sessions, stats
+    W-->>C: "Send" badge, updated totals
+  end
