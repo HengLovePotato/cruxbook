@@ -35,18 +35,14 @@ describe('styleFor', () => {
     expect(styleFor('BOULDER', { tries: 1, sent: true, hadBeta: false }, 0, false)).toBe('FLASH');
   });
   it('labels a send after earlier tries as a redpoint', () => {
-    expect(styleFor('ROUTE', { tries: 1, sent: true, hadBeta: false }, 3, false)).toBe(
-      'REDPOINT',
-    );
+    expect(styleFor('ROUTE', { tries: 1, sent: true, hadBeta: false }, 3, false)).toBe('REDPOINT');
     expect(styleFor('BOULDER', { tries: 4, sent: true, hadBeta: false }, 0, false)).toBe(
       'REDPOINT',
     );
   });
   it('labels later sends as repeats and failures as attempts', () => {
     expect(styleFor('ROUTE', { tries: 1, sent: true, hadBeta: false }, 5, true)).toBe('REPEAT');
-    expect(styleFor('ROUTE', { tries: 3, sent: false, hadBeta: false }, 0, false)).toBe(
-      'ATTEMPT',
-    );
+    expect(styleFor('ROUTE', { tries: 3, sent: false, hadBeta: false }, 0, false)).toBe('ATTEMPT');
   });
 });
 
