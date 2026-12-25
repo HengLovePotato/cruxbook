@@ -131,6 +131,13 @@ describe('login, me and logout', () => {
     await http().post('/api/auth/logout').expect(204);
   });
 
+  it('reports the session state without failing when signed out', async () => {
+    await http().get('/api/auth/session').expect(200, { user: null });
+    const { agent, email } = await signUp(app);
+    const res = await agent.get('/api/auth/session').expect(200);
+    expect(res.body.user.email).toBe(email);
+  });
+
   it('rejects a forged cookie', async () => {
     await http().get('/api/auth/me').set('Cookie', 'cruxbook_session=forged').expect(401);
   });

@@ -117,3 +117,9 @@ export class UserDto {
   timezone: string;
   createdAt: Date;
 }
+
+export class SessionStateDto {
+  /** The signed-in climber, or null when there is no valid session cookie. */
+  @ApiProperty({ type: () => UserDto, nullable: true })
+  user: UserDto | null;
+}

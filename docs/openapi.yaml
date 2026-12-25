@@ -103,6 +103,22 @@ paths:
       summary: Ends the current session and clears the cookie. Safe to call when signed out.
       tags:
         - auth
+  /api/auth/session:
+    get:
+      operationId: AuthController_session
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionStateDto"
+      summary: |-
+        Who is signed in, without failing when nobody is: always 200. The web app calls this on
+        start-up instead of /auth/me so a signed-out visit does not log a 401.
+      tags:
+        - auth
   /api/auth/me:
     get:
       operationId: AuthController_me
@@ -122,7 +138,7 @@ paths:
                 $ref: "#/components/schemas/ErrorDto"
       security:
         - cookie: []
-      summary: The signed-in climber.
+      summary: The signed-in climber (401 when signed out).
       tags:
         - auth
     patch:
@@ -1026,6 +1042,17 @@ components:
       required:
         - email
         - password
+    SessionStateDto:
+      type: object
+      properties:
+        user:
+          nullable: true
+          description: The signed-in climber, or null when there is no valid session cookie.
+          type: object
+          allOf:
+            - $ref: "#/components/schemas/UserDto"
+      required:
+        - user
     UpdateProfileDto:
       type: object
       properties:

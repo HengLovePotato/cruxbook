@@ -25,7 +25,7 @@ import { ErrorDto } from '../common/shared.dto.js';
 import type { AppConfig } from '../config/config.js';
 import { APP_CONFIG } from '../config/config.module.js';
 import type { User } from '../database/entities.js';
-import { LoginDto, RegisterDto, UpdateProfileDto, UserDto } from './auth.dto.js';
+import { LoginDto, RegisterDto, SessionStateDto, UpdateProfileDto, UserDto } from './auth.dto.js';
 import { AuthService, toUserDto } from './auth.service.js';
 import { SESSION_COOKIE } from './tokens.js';
 
@@ -90,7 +90,17 @@ export class AuthController {
     res.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }
 
-  /** The signed-in climber. */
+  /**
+   * Who is signed in, without failing when nobody is: always 200. The web app calls this on
+   * start-up instead of /auth/me so a signed-out visit does not log a 401.
+   */
+  @Public()
+  @Get('session')
+  session(@Req() req: AuthedRequest): SessionStateDto {
+    return { user: req.user ? toUserDto(req.user) : null };
+  }
+
+  /** The signed-in climber (401 when signed out). */
   @ApiCookieAuth()
   @Get('me')
   @ApiUnauthorizedResponse({ type: ErrorDto })
