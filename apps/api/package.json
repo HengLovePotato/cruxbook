@@ -14,7 +14,7 @@
     "db:migrate": "tsx src/database/migrate.ts",
     "db:migration:generate": "tsx src/database/generate-migration.ts",
     "db:migration:check": "tsx src/database/generate-migration.ts --check",
-    "db:seed": "tsx src/database/seed.ts",
+    "db:seed": "nest build && node dist/database/seed.js",
     "openapi:export": "nest build && node dist/openapi-export.js ../../docs/openapi.yaml"
   },
   "dependencies": {
