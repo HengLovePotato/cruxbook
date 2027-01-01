@@ -8,7 +8,7 @@
 
 Log gym and crag sessions, tick boulders and routes in any grade scale (V, Font, YDS, French), and let your replayed history decide onsight, flash, redpoint or repeat, with projects, a grade pyramid that shows what to climb next, and weekly streaks.
 
-[![CI](https://github.com/YOUR-USERNAME/cruxbook/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/cruxbook/actions/workflows/ci.yml)
+[![CI](https://github.com/HengLovePotato/cruxbook/actions/workflows/ci.yml/badge.svg)](https://github.com/HengLovePotato/cruxbook/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![NestJS 12](https://img.shields.io/badge/NestJS-12-e0234e?logo=nestjs)
 ![React 19](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
@@ -80,7 +80,7 @@ Whenever a tick changes, the API locks the climb row, replays all of that climb'
 ### With Docker (one command)
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/cruxbook.git
+git clone https://github.com/HengLovePotato/cruxbook.git
 cd cruxbook
 docker compose up --build
 ```

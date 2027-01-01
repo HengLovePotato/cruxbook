@@ -23,5 +23,5 @@ The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.
 - Tests: API unit and integration tests against PostgreSQL (including concurrent ticks), web component tests and Playwright journeys for desktop and mobile.
 - Docker Compose stack, GitHub Actions CI, Dependabot, issue and PR templates, and documentation (architecture, database, API, ADRs, diagrams).
 
-[Unreleased]: https://github.com/YOUR-USERNAME/cruxbook/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/YOUR-USERNAME/cruxbook/releases/tag/v0.1.0
+[Unreleased]: https://github.com/HengLovePotato/cruxbook/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/HengLovePotato/cruxbook/releases/tag/v0.1.0

@@ -8,7 +8,7 @@
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue**. Report privately through GitHub's [security advisory form](https://github.com/YOUR-USERNAME/cruxbook/security/advisories/new) and include:
+Please **do not open a public issue**. Report privately through GitHub's [security advisory form](https://github.com/HengLovePotato/cruxbook/security/advisories/new) and include:
 
 - what the problem is and where (endpoint, file, version or commit),
 - steps to reproduce or a proof of concept,

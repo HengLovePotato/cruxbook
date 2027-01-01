@@ -30,7 +30,7 @@ The code applies in all project spaces (issues, pull requests, discussions, chat
 
 ## Reporting
 
-Report unacceptable behaviour privately to the maintainers through the contact on the [repository owner's GitHub profile](https://github.com/YOUR-USERNAME). Every report will be reviewed and investigated promptly and fairly, and the reporter's privacy will be respected.
+Report unacceptable behaviour privately to the maintainers through the contact on the [repository owner's GitHub profile](https://github.com/HengLovePotato). Every report will be reviewed and investigated promptly and fairly, and the reporter's privacy will be respected.
 
 ## Enforcement
 
